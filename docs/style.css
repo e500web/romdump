@@ -342,9 +342,14 @@ textarea {
   font: 14px/1.5 var(--pixel);
   resize: vertical;
 }
+/* 最初に目に入るように上に置く。ケースの灰色の上では赤が読みにくいので、暗い帯に載せる */
 #privacy {
   margin: 0;
-  font-size: 13px;
+  padding: 6px 14px;
+  border: 1px solid var(--edge);
+  border-radius: 6px;
+  background: var(--field);
+  color: #ff8a80;
   text-align: center;
 }
 
