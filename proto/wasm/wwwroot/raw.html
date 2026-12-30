@@ -1,0 +1,5 @@
+<!doctype html><script type=module>
+const L=s=>fetch('/log?'+encodeURIComponent(s));const o=console.log;const t0=performance.now();console.log=(...a)=>{o(...a);const m=a.join(' ');if(/%/.test(m))L(m)};const wav=new URLSearchParams(location.search).get('wav');
+import('./_framework/dotnet.js').then(async m=>{const rt=await m.dotnet.create();const c=rt.getConfig();const e=await rt.getAssemblyExports(c.mainAssemblyName);L('ready hw '+navigator.hardwareConcurrency);
+const r=await e.Api.Run(location.origin+'/wav/'+wav);L('DONE '+r+' heapMB '+(rt.localHeapViewU8().length>>20))}).catch(e=>L('DONE ERR '+e+(e.stack||'')));
+</script>

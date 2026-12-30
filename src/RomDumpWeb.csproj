@@ -1,0 +1,19 @@
+<Project Sdk="Microsoft.NET.Sdk.WebAssembly">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <OutputType>Exe</OutputType>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <!-- Core/AudioFile.cs の Media Foundation と ffmpeg はブラウザーでは使わない（音声は JavaScript が渡す） -->
+    <NoWarn>$(NoWarn);CA1416</NoWarn>
+    <RunAOTCompilation>true</RunAOTCompilation>
+    <InvariantGlobalization>true</InvariantGlobalization>
+    <!-- CSAVE M の 22 分の録音で約 2.3 GB 使う -->
+    <EmccMaximumHeapSize>4294967296</EmccMaximumHeapSize>
+    <OverrideHtmlAssetPlaceholders>false</OverrideHtmlAssetPlaceholders>
+    <!-- 公開するファイルに、ビルドした PC のフォルダー名（デバッグ情報のパス）を入れない -->
+    <DebugType>none</DebugType>
+  </PropertyGroup>
+</Project>

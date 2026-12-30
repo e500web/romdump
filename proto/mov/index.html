@@ -1,0 +1,8 @@
+<!doctype html><meta charset=utf-8><input type=file id=f><script type=module>
+import{decode}from'./mov.js';
+window.go=async()=>{const t=performance.now(),parts=[];let frames=0,fmt;
+ const info=await decode(f.files[0],a=>{fmt=a.format;const n=a.numberOfFrames,c=a.numberOfChannels,o=new Int16Array(n*c),x=new Float32Array(n);for(let k=0;k<c;k++){a.copyTo(x,{planeIndex:k,format:'f32-planar'});for(let i=0;i<n;i++)o[i*c+k]=Math.max(-32768,Math.min(32767,Math.round(x[i]*32768)))}parts.push(o);frames+=n});
+ const sec=((performance.now()-t)/1000).toFixed(1),h=new DataView(new ArrayBuffer(44)),by=frames*info.ch*2,s=(o,q)=>[...q].forEach((c,i)=>h.setUint8(o+i,c.charCodeAt()));
+ s(0,'RIFF');h.setUint32(4,36+by,true);s(8,'WAVEfmt ');h.setUint32(16,16,true);h.setUint16(20,1,true);h.setUint16(22,info.ch,true);h.setUint32(24,info.rate,true);h.setUint32(28,info.rate*info.ch*2,true);h.setUint16(32,info.ch*2,true);h.setUint16(34,16,true);s(36,'data');h.setUint32(40,by,true);
+ await fetch('/up',{method:'POST',body:new Blob([h,...parts])});
+ return JSON.stringify({...info,frames,fmt,sec})};window.ready=1</script>

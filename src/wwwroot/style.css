@@ -1,0 +1,318 @@
+:root {
+  color-scheme: light dark;
+  font-family: system-ui, "Segoe UI", "Yu Gothic UI", "Hiragino Sans", sans-serif;
+  --bg: #f4f6fa;
+  --card: #fff;
+  --text: #1c2230;
+  --muted: #5d6676;
+  --line: #e2e6ee;
+  --accent: #2563eb;
+  --accent-soft: #e8efff;
+  --on-accent: #fff;
+  --code: #f6f8fb;
+  --good: #22a06b;
+  --repaired: #e9b308;
+  --failed: #e05252;
+  --empty: #e4e8ef;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0f131a;
+    --card: #181e28;
+    --text: #e6e9ef;
+    --muted: #9aa3b2;
+    --line: #2a3342;
+    --accent: #6b9bff;
+    --accent-soft: #1d2a45;
+    --on-accent: #0f131a;
+    --code: #121821;
+    --empty: #2a3240;
+  }
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+}
+
+/* ---- 上のバー ---- */
+.appbar {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 10px max(16px, calc((100% - 920px) / 2));
+  background: color-mix(in srgb, var(--card) 85%, transparent);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--line);
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.logo {
+  width: 36px;
+  height: 36px;
+  padding: 6px;
+  border-radius: 10px;
+  background: var(--accent);
+  fill: none;
+  stroke: var(--on-accent);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+h1 {
+  font-size: 1.1rem;
+  margin: 0;
+  line-height: 1.2;
+}
+#subtitle {
+  margin: 0;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+/* ---- カード ---- */
+main {
+  max-width: 920px;
+  margin: 0 auto;
+  padding: 20px 16px 40px;
+  display: grid;
+  gap: 16px;
+}
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 18px 20px;
+  box-shadow: 0 1px 2px rgb(0 0 0 / 4%);
+}
+h2 {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  margin: 0 0 12px;
+}
+.num {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: 0.8rem;
+  font-weight: 700;
+  margin-top: 1px;
+}
+.settings {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px 20px;
+}
+@media (max-width: 700px) {
+  .settings {
+    grid-template-columns: 1fr;
+  }
+}
+.settings label {
+  display: grid;
+  gap: 4px;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+/* ---- 入力 ---- */
+select,
+button {
+  font: inherit;
+  color: var(--text);
+}
+select {
+  width: 100%;
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--card);
+  font-size: 0.9rem;
+}
+#language {
+  width: auto;
+}
+button {
+  padding: 8px 18px;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: var(--card);
+  cursor: pointer;
+  font-weight: 600;
+}
+button.primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--on-accent);
+}
+button.quiet {
+  border-color: transparent;
+  background: transparent;
+  color: var(--muted);
+}
+button:hover:not(:disabled) {
+  filter: brightness(0.95);
+}
+button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+pre,
+textarea {
+  font-family: ui-monospace, Consolas, Menlo, monospace;
+  font-size: 0.85rem;
+  margin: 0;
+  padding: 12px 14px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: var(--code);
+  color: var(--text);
+  white-space: pre-wrap;
+  overflow: auto;
+}
+pre {
+  max-height: 11em;
+}
+
+/* ---- ドロップ欄 ---- */
+.drop {
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+  padding: 26px 16px;
+  border: 2px dashed var(--line);
+  border-radius: 12px;
+  text-align: center;
+  cursor: pointer;
+  transition:
+    border-color 0.15s,
+    background 0.15s;
+}
+.drop:hover,
+.drop:focus-within,
+body.dragging .drop {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+.drop svg {
+  width: 32px;
+  height: 32px;
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.drop span {
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+.drop.disabled {
+  opacity: 0.5;
+  pointer-events: none;
+}
+/* キーボードでも選べるように、隠さずに見えなくする */
+#files {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+
+/* ---- 結果 ---- */
+#status {
+  margin: 14px 0 6px;
+  font-size: 0.9rem;
+}
+progress {
+  width: 100%;
+  height: 6px;
+  appearance: none;
+  border: none;
+  border-radius: 3px;
+  background: var(--empty);
+  overflow: hidden;
+}
+progress::-webkit-progress-bar {
+  background: var(--empty);
+}
+progress::-webkit-progress-value {
+  background: var(--accent);
+  transition: width 0.2s;
+}
+progress::-moz-progress-bar {
+  background: var(--accent);
+}
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  list-style: none;
+  padding: 0;
+  margin: 12px 0 8px;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+.legend li::before {
+  content: "";
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+  margin-right: 6px;
+  background: var(--dot);
+}
+canvas {
+  display: block;
+  width: 100%;
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
+}
+details {
+  margin-top: 14px;
+  font-size: 0.85rem;
+}
+summary {
+  cursor: pointer;
+  color: var(--muted);
+}
+textarea {
+  display: block;
+  width: 100%;
+  margin-top: 8px;
+  resize: vertical;
+}
+#privacy {
+  margin: 0;
+  text-align: center;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
