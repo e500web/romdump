@@ -13,6 +13,7 @@ How BeepDump Web works, and how to build and test it. How to use it is in [READM
 | `src/wwwroot/app.js` | The page |
 | `src/wwwroot/worker.js` | The Web Worker that runs the .NET runtime. Reads a recording and hands it to `Session` |
 | `src/wwwroot/mov.js` | Takes only the AAC audio out of a MOV / MP4 / M4A file and decodes it with WebCodecs |
+| `src/wwwroot/style.css`, `fonts/` | The look: PC-E500 colors and shapes, the same as APLINKS Web. The font is DotGothic16 |
 | `docs/` | The site, made by `build.ps1`. GitHub Pages serves this folder |
 | `tests/e2e.py` | Reads recordings through the page and compares the saved ROM with the expected one |
 | `proto/` | The first trial and its measurements, in Japanese ([proto/README.md](proto/README.md)) |

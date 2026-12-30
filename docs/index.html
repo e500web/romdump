@@ -4,14 +4,21 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>BeepDump Web</title>
-    <link rel="icon" href="data:," />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='1' y='6' width='30' height='20' rx='3' fill='%23686b71' stroke='%23ecece8'/%3E%3Crect x='4' y='9' width='15' height='6' fill='%23b4cf98'/%3E%3Cpath d='M5 19h12M5 22.5h12M22 11h6M22 15h6M22 19h6M22 22.5h6' stroke='%2317181c' stroke-width='2.4'/%3E%3C/svg%3E"
+    />
     <link rel="stylesheet" href="style.css" />
     <script type="module" src="app.js"></script>
   </head>
   <body>
     <header class="appbar">
       <div class="brand">
-        <svg class="logo" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12h3l2-6 3 12 3-9 2 6 2-3h5" /></svg>
+        <svg class="logo" viewBox="0 0 32 32" aria-hidden="true">
+          <rect x="1" y="6" width="30" height="20" rx="3" />
+          <rect class="screen" x="4" y="9" width="15" height="6" />
+          <path d="M5 19h12M5 22.5h12M22 11h6M22 15h6M22 19h6M22 22.5h6" />
+        </svg>
         <div>
           <h1>BeepDump Web</h1>
           <p id="subtitle"></p>
@@ -43,17 +50,19 @@
           <strong id="addText"></strong>
           <span id="dropHint"></span>
         </label>
-        <p id="status" role="status"></p>
-        <progress id="bar" max="1" value="0" hidden></progress>
+        <div class="lcd">
+          <p id="status" role="status"></p>
+          <progress id="bar" max="1" value="0" hidden></progress>
+        </div>
         <ul class="legend" id="legend"></ul>
         <canvas id="map"></canvas>
         <div class="actions">
           <button id="saveButton" class="primary" disabled></button>
-          <button id="clearButton" class="quiet"></button>
+          <button id="clearButton" class="danger"></button>
         </div>
         <details id="logBox">
           <summary id="logTitle"></summary>
-          <textarea id="log" readonly rows="6" aria-label="Log"></textarea>
+          <textarea id="log" class="lcd" readonly rows="6" aria-label="Log"></textarea>
         </details>
       </section>
       <p id="privacy"></p>

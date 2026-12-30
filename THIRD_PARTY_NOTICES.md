@@ -14,6 +14,13 @@
 
 `docs/_framework/dotnet.native.*.js` と `dotnet.native.*.wasm` は Emscripten（https://emscripten.org 、MIT License / University of Illinois/NCSA Open Source License）でリンクされており、Emscripten のランタイムの一部を含みます。
 
+## フォント DotGothic16（`src/wwwroot/fonts/`、`docs/fonts/`）
+
+画面の字は DotGothic16（https://github.com/fontworks-fonts/DotGothic16 ）です。
+
+- Copyright 2020 The DotGothic16 Project Authors
+- License: SIL Open Font License 1.1。全文は [src/wwwroot/fonts/OFL.txt](src/wwwroot/fonts/OFL.txt) にあります。
+
 ## 商標
 
 SHARP、PC-E500 は各社の商標です。このプロジェクトはシャープ株式会社とは関係がありません。

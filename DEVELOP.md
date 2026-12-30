@@ -13,6 +13,7 @@ BeepDump Web のしくみ、ビルド、テストのしかたです。使い方�
 | `src/wwwroot/app.js` | 画面 |
 | `src/wwwroot/worker.js` | .NET のランタイムを動かす Web Worker。録音を読んで `Session` に渡す |
 | `src/wwwroot/mov.js` | MOV / MP4 / M4A から AAC の音声だけを取り出し、WebCodecs で PCM にする |
+| `src/wwwroot/style.css`、`fonts/` | 見た目。色と部品の形は APLINKS Web と同じ PC-E500 風。字は DotGothic16 |
 | `docs/` | `build.ps1` が作るサイト。GitHub Pages はここを配る |
 | `tests/e2e.py` | 画面から録音を読ませて保存した ROM を、期待する ROM と比べる |
 | `proto/` | 最初の試作と、そのときの測定（[proto/README.md](proto/README.md)） |

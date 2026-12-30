@@ -157,7 +157,7 @@ function drawMap(text) {
     style = getComputedStyle(document.documentElement),
     colors = { g: "--good", y: "--repaired", r: "--failed", "-": "--empty" };
   g.scale(scale, scale);
-  g.font = "600 12px ui-monospace, Consolas, monospace";
+  g.font = "12px DotGothic16, monospace";
   let y = 0;
   ranges.forEach((states, n) => {
     const start = starts[n];
